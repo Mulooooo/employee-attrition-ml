@@ -1,3 +1,8 @@
 ipykernel
 pandas
 numpy
+missingno
+matplotlib
+scikit-learn
+seaborn
+imbalanced-learn
