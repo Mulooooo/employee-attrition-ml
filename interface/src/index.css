@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Design system « Swiss minimal » adapté RH : neutre, calme, pas de rouge d'alarme.
+   Polices système : aucune requête vers un service externe (Google Fonts = transfert d'IP). */
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --color-fond: #f8fafc;
+  --color-surface: #ffffff;
+  --color-encre: #0f172a;
+  --color-encre-2: #475569;
+  --color-bordure: #e2e8f0;
+
+  --color-primaire: #1e40af;
+  --color-primaire-fonce: #1e3a8a;
+  --color-primaire-doux: #eef2ff;
+
+  /* Polarité des facteurs : toujours doublée d'une icône et d'un libellé. */
+  --color-hausse: #b45309;
+  --color-hausse-doux: #fff7ed;
+  --color-baisse: #0f766e;
+  --color-baisse-doux: #f0fdfa;
+}
+
+@layer base {
+  html {
+    @apply bg-fond text-encre antialiased;
+    font-size: 100%;
+  }
+  body {
+    @apply min-h-screen leading-relaxed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primaire;
+  }
+  button, [role="button"], a, select, summary {
+    @apply cursor-pointer;
+  }
+  dialog::backdrop {
+    background: rgb(15 23 42 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
